@@ -1,0 +1,6 @@
+{
+  "name": "Jekyll & Hyde AI",
+  "description": "Dual-personality AI companion sharing one memory with physical toggle between analytical Dr. Jekyll and chaotic tough-love Mr. Hyde.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

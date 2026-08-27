@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: 'Syne', sans-serif;
+    --font-display: 'Cinzel', serif;
+    --font-jekyll: 'Cormorant Garamond', 'Cinzel', serif;
+    --font-hyde: 'Sedgwick Ave Display', 'Rock Salt', 'Permanent Marker', cursive;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-stencil: 'Black Ops One', 'Special Elite', cursive;
+    --font-brush: 'Permanent Marker', cursive;
+  }
+
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background-color: #09090A;
+    color: #F2F2F2;
+    overflow-x: hidden;
+  }
+}
+
+.font-jekyll-serif {
+  font-family: var(--font-jekyll);
+}
+
+.font-hyde-brush {
+  font-family: var(--font-hyde);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.font-stencil {
+  font-family: var(--font-stencil);
+}
+
+.font-brush {
+  font-family: var(--font-brush);
+}
+
+/* Custom Distressed / Trash Polka styles */
+.trash-polka-grid {
+  background-image: 
+    linear-gradient(to right, rgba(142, 22, 36, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 22, 36, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.trash-polka-dots {
+  background-image: radial-gradient(rgba(142, 22, 36, 0.18) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Hyde glitch shake */
+@keyframes hyde-glitch {
+  0% { transform: translate(0, 0) skew(0deg); }
+  15% { transform: translate(-2px, 1px) skew(-1deg); }
+  30% { transform: translate(2px, -1px) skew(1deg); }
+  45% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  100% { transform: translate(0, 0) skew(0deg); }
+}
+
+.animate-hyde-shake {
+  animation: hyde-glitch 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes pulse-subdued-red {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(142, 22, 36, 0.3), inset 0 0 6px rgba(142, 22, 36, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(142, 22, 36, 0.45), inset 0 0 10px rgba(142, 22, 36, 0.25);
+  }
+}
+
+.glow-hyde {
+  animation: pulse-subdued-red 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse-jekyll-crimson {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(130, 20, 32, 0.25), inset 0 0 5px rgba(130, 20, 32, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(130, 20, 32, 0.4), inset 0 0 8px rgba(130, 20, 32, 0.2);
+  }
+}
+
+.glow-jekyll {
+  animation: pulse-jekyll-crimson 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252528;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8E1624;
+}
+
+/* Distressed scanline overlay */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(142, 22, 36, 0.02),
+    rgba(0, 0, 0, 0),
+    rgba(142, 22, 36, 0.02)
+  );
+  background-size: 100% 3px, 6px 100%;
+}
