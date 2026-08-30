@@ -1,5 +1,5 @@
 import React from 'react';
-import { Volume2, VolumeX, RotateCcw, Split, Sliders, Settings, List } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, Split, Sliders, Settings, List, Music } from 'lucide-react';
 import { Persona } from '../types';
 import { MechanicalToggle } from './MechanicalToggle';
 import { sound } from '../utils/audio';
@@ -10,10 +10,8 @@ interface HeaderProps {
   triggerScreenShake: () => void;
   memoryCount: number;
   onClearMemory: () => void;
-  onOpenInfo: () => void;
   onToggleSpectrum: () => void;
   isSpectrumOpen: boolean;
-  onOpenDilemmaModal: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -22,25 +20,34 @@ export const Header: React.FC<HeaderProps> = ({
   triggerScreenShake,
   memoryCount,
   onClearMemory,
-  onOpenInfo,
   onToggleSpectrum,
   isSpectrumOpen,
-  onOpenDilemmaModal,
 }) => {
   const [muted, setMuted] = React.useState(sound.getMuted());
+  const [isMusicPlaying, setIsMusicPlaying] = React.useState(sound.isAmbientActive());
 
   const toggleSound = () => {
     const isNowMuted = sound.toggleMute();
     setMuted(isNowMuted);
+    setIsMusicPlaying(sound.isAmbientActive());
+  };
+
+  const toggleMusic = () => {
+    const active = sound.toggleCreepyAmbient();
+    setIsMusicPlaying(active);
+    if (active && muted) {
+      sound.toggleMute();
+      setMuted(false);
+    }
   };
 
   return (
     <header className="relative z-30 w-full bg-transparent px-4 sm:px-8 py-3 transition-colors duration-300">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         
-        {/* Left Branding: Exact Replica of Distressed JEKYLL & HYDE Logo from Image 2 */}
+        {/* Left Branding: Distressed JEKYLL & HYDE Logo */}
         <div className="flex items-center gap-3 select-none">
-          <div className="relative group cursor-pointer" onClick={onOpenInfo} title="Jekyll & Hyde AI — Click for Details">
+          <div className="relative group">
             
             {/* Distressed Logo Composition */}
             <div className="relative z-10 flex flex-col pl-2 pt-1">
@@ -80,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Center: Exact Mechanical Toggle Pill from Image 1 & 2 */}
+        {/* Center: Exact Mechanical Toggle Pill */}
         <div className="flex flex-col items-center gap-1.5">
           <MechanicalToggle
             currentPersona={currentPersona}
@@ -99,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Split className="w-3 h-3" />
-              <span>Split Dual Mode</span>
+              <span>Split Mode</span>
             </button>
 
             <button
@@ -116,9 +123,22 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Right Tools & Controls matching screenshot (Settings Gear & List in top-right) */}
+        {/* Right Tools & Controls */}
         <div className="flex items-center gap-2.5 select-none">
-          {/* Audio toggle */}
+          {/* Creepy ambient soundtrack toggle */}
+          <button
+            onClick={toggleMusic}
+            title={isMusicPlaying ? 'Stop creepy ambient soundtrack' : 'Play slow creepy ambient drone soundtrack'}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+              isMusicPlaying
+                ? 'bg-[#8E1624]/90 border-[#A81928] text-white shadow-[0_0_12px_rgba(168,25,40,0.6)] animate-pulse'
+                : 'bg-[#121216]/80 border-[#22222A] text-white/70 hover:text-white hover:border-[#8E1624]/60'
+            }`}
+          >
+            <Music className={`w-4 h-4 ${isMusicPlaying ? 'text-white' : 'text-gray-400'}`} />
+          </button>
+
+          {/* Audio sound effects toggle */}
           <button
             onClick={toggleSound}
             title={muted ? 'Unmute audio effects' : 'Mute audio effects'}
@@ -130,28 +150,10 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Reset / Purge shared memory */}
           <button
             onClick={onClearMemory}
-            title="Purge shared conversation memory"
+            title="Purge conversation memory"
             className="w-9 h-9 rounded-full bg-[#121216]/80 border border-[#22222A] text-white/70 hover:text-[#A81928] hover:border-[#A81928]/60 flex items-center justify-center transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-          </button>
-
-          {/* Settings / Architecture Info (matches gear icon in top right of screenshot) */}
-          <button
-            onClick={onOpenInfo}
-            title="Consciousness Settings & Info"
-            className="w-9 h-9 rounded-full bg-[#121216]/80 border border-[#22222A] text-white/70 hover:text-white hover:border-white/40 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <Settings className="w-4 h-4" />
-          </button>
-
-          {/* Dilemma Scenarios list button (matches 3-dot/list icon in top right of screenshot) */}
-          <button
-            onClick={onOpenDilemmaModal}
-            title="Browse Real-Life Dilemmas"
-            className="w-9 h-9 rounded-full bg-[#121216]/80 border border-[#22222A] text-white/70 hover:text-white hover:border-[#8E1624]/60 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <List className="w-4 h-4" />
           </button>
         </div>
 
